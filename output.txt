@@ -1,0 +1,30 @@
+LAGRANGE proof of concept: RFP workflow, 43 steps
+
+1) Contract checks in a sandbox
+   [PASS] reserveBudget: f(f(x)) = f(x) with the same key
+   [PASS] reserveBudget: inverse(f(x)) = x using releaseBudget
+   [PASS] openProcurementCase: f(f(x)) = f(x) with the same key
+   [PASS] openProcurementCase: inverse(f(x)) = x using closeProcurementCase
+   [PASS] draftRfp: f(f(x)) = f(x) with the same key
+   [GATE] sendEmail(vendor1): no inverse -> marked irreversible, needs approval, runs last
+
+2) One traced run where the legal check rejects the draft
+   OK   reserveBudget
+   OK   openProcurementCase
+   FAIL legal check rejected the draft -> compensate, newest first
+        undo openProcurementCase with closeProcurementCase
+        undo reserveBudget with releaseBudget
+   Final state: budget reserved = 0, open cases = 0, emails sent = 0 -> fully compensated
+
+3) 1000 runs under faults: 5% lost replies, 0.3% crash chance per call, 8% legal rejections
+                                       Naive retry   Lagrange
+   Completed                                   921        921
+   Rolled back cleanly                           0         79
+   Failed and left half-done                    79          0
+   Escalated to a person                         0          0
+   Runs needing manual cleanup                 260          0
+   Duplicate vendor emails                    3955          0
+   Leaked budget reservations                  240          0
+   Repeated (wasted) model calls               159          0
+   Crashes survived                            109        120
+   Approval requests                          none        921
