@@ -1,6 +1,6 @@
 # Lagrange: crash-safe, exactly-once execution for multi-agent workflows
  
-Proof of concept for my Ghaia.ai AUB internship competition entry.
+Proof of concept:
  
 AI agents that take real actions (reserving budget, emailing vendors) fail halfway: retries send duplicates, failed runs leave systems half-done, and crashes lose progress. Lagrange makes every tool declare its algebra (idempotent, invertible, or irreversible) and derives retries, rollback order and approval gates from it.
  
