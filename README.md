@@ -1,5 +1,5 @@
 # Lagrange: crash-safe, exactly-once execution for multi-agent workflows
- 
+Every tool call takes effect exactly once, and a failed workflow undoes itself in the right order, automatically.
 Proof of concept:
  
 AI agents that take real actions (reserving budget, emailing vendors) fail halfway: retries send duplicates, failed runs leave systems half-done, and crashes lose progress. Lagrange makes every tool declare its algebra (idempotent, invertible, or irreversible) and derives retries, rollback order and approval gates from it.
