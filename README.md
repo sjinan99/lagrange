@@ -27,5 +27,5 @@ Mechanisms used: stable idempotency keys (one per step), a write-ahead journal r
  
 Change the fault rates at the top of the file to experiment.
  
-Built with an AI coding assistant. The full design brief is in the competition submission.
+Built with an AI coding assistant. The full design brief in "Lagrange Crash-Safe, Exactly-Once Execution for Multi-Agent Workflows (Final).pdf"
  
